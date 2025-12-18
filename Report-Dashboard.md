@@ -1,11 +1,11 @@
 1. Overview
-The IT‑CMT Monthly Performance Report Dashboard is a Streamlit-based web application that generates interactive monthly performance reports for:
+The  Monthly Performance Report Dashboard is a Streamlit-based web application that generates interactive monthly performance reports for:
 
 Incidents (Incident Reporting System)
 
-Tasks/Tickets (Bebonet Ticketing System / CMT Team)
+Tasks/Tickets (Team)
 
-It allows IT‑CMT to upload CSV exports, review interactive charts/tables, and download a summarized PDF report.
+It allows to upload CSV exports, review interactive charts/tables, and download a summarized PDF report.
 
 URL (internal): http://10.10.4.42:8501
 
@@ -129,7 +129,7 @@ Used for counting tasks per owner/priority in the pivot.
 
 Internally, the app:
 
-Creates Category_Mapped (mapped into IT‑Team CMT standard categories).
+Creates Category_Mapped (mapped into standard categories).
 
 Creates Priority_Display for tasks (High, Normal, Low).
 
