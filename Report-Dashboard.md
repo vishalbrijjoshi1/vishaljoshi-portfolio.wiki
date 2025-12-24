@@ -1,277 +1,215 @@
-1. Overview
-The  Monthly Performance Report Dashboard is a Streamlit-based web application that generates interactive monthly performance reports for:
+<h1>📊 Monthly Performance Report Dashboard</h1>
 
-Incidents (Incident Reporting System)
+<!-- ===== DARK MODE TOGGLE ===== -->
+<style>
+/* Dark mode toggle (Confluence-safe) */
+#dark-toggle { display: none; }
+.dark-label {
+  cursor: pointer;
+  font-weight: bold;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: #1f4e79;
+  color: #fff;
+}
+#dark-toggle:checked ~ .content {
+  background: #121212;
+  color: #e0e0e0;
+}
+#dark-toggle:checked ~ .content h1,
+#dark-toggle:checked ~ .content h2,
+#dark-toggle:checked ~ .content h3 {
+  color: #90caf9;
+}
+.box {
+  padding: 12px;
+  border-left: 4px solid #1f4e79;
+  background: #f7f9fb;
+}
+#dark-toggle:checked ~ .content .box {
+  background: #1e1e1e;
+  border-left-color: #90caf9;
+}
+</style>
 
-Tasks/Tickets (Team)
+<label class="dark-label" for="dark-toggle">🌙 Toggle Dark Mode</label>
+<input type="checkbox" id="dark-toggle"/>
 
-It allows to upload CSV exports, review interactive charts/tables, and download a summarized PDF report.
+<div class="content">
 
-URL (internal): http://10.10.4.42:8501
+<!-- ===== NAVIGATION ===== -->
+<h2>🧭 Navigation</h2>
+<ul>
+  <li><a href="#overview">📌 Overview</a></li>
+  <li><a href="#architecture">🏗 Architecture</a></li>
+  <li><a href="#dependencies">📦 Dependencies</a></li>
+  <li><a href="#data">🗂 Data Requirements</a></li>
+  <li><a href="#functions">⚙ Core Functions</a></li>
+  <li><a href="#ui">🖥 UI Flow</a></li>
+  <li><a href="#deployment">🚀 Deployment</a></li>
+</ul>
 
-Tech stack: Python 3.10, Streamlit, Pandas, Plotly, ReportLab
+<hr/>
 
-2. Architecture
-2.1 High-level Components
-Frontend / UI Layer
+<!-- ===== OVERVIEW ===== -->
+<h2 id="overview">📌 1. Overview</h2>
+<p>
+The <strong>Monthly Performance Report Dashboard</strong> is a
+<strong>Streamlit-based internal web application</strong> used to generate
+interactive monthly performance reports for:
+</p>
+<ul>
+  <li>🛠 <strong>Incidents</strong> (Incident Reporting System)</li>
+  <li>🎫 <strong>Tasks / Tickets</strong> (Team Operations)</li>
+</ul>
 
-Implemented using Streamlit.
+<div class="box">
+  <p><strong>🌐 Internal URL:</strong> http://10.10.4.42:8501</p>
+  <p><strong>🧰 Tech Stack:</strong> Python 3.10, Streamlit, Pandas, Plotly, ReportLab</p>
+</div>
 
-Renders:
+<!-- ===== ARCHITECTURE ===== -->
+<h2 id="architecture">🏗 2. Architecture</h2>
 
-Sidebar inputs (text, file uploads, month selection).
+<ac:structured-macro ac:name="expand">
+  <ac:parameter ac:name="title">🎨 Frontend / UI Layer</ac:parameter>
+  <ac:rich-text-body>
+    <ul>
+      <li>Built using <strong>Streamlit</strong></li>
+      <li>Sidebar inputs (text, file uploads, month)</li>
+      <li>Main report area (tables & charts)</li>
+      <li>PDF download button</li>
+    </ul>
+  </ac:rich-text-body>
+</ac:structured-macro>
 
-Main report sections (tables + charts).
+<ac:structured-macro ac:name="expand">
+  <ac:parameter ac:name="title">🧠 Data Processing Layer</ac:parameter>
+  <ac:rich-text-body>
+    <ul>
+      <li>CSV ingestion using Pandas</li>
+      <li>Column auto-detection & normalization</li>
+      <li>GroupBy, pivot tables & summaries</li>
+    </ul>
+  </ac:rich-text-body>
+</ac:structured-macro>
 
-PDF download button.
+<ac:structured-macro ac:name="expand">
+  <ac:parameter ac:name="title">📊 Visualization Layer</ac:parameter>
+  <ac:rich-text-body>
+    <ul>
+      <li>Plotly Express & Graph Objects</li>
+      <li>Pie charts (categories)</li>
+      <li>Bar & stacked bar charts</li>
+    </ul>
+  </ac:rich-text-body>
+</ac:structured-macro>
 
-Data Processing Layer
+<ac:structured-macro ac:name="expand">
+  <ac:parameter ac:name="title">📄 PDF Generation Layer</ac:parameter>
+  <ac:rich-text-body>
+    <ul>
+      <li>Generated using <strong>ReportLab</strong></li>
+      <li>Includes summaries, highlights & tables</li>
+    </ul>
+  </ac:rich-text-body>
+</ac:structured-macro>
 
-Pandas used for:
+<!-- ===== DEPENDENCIES ===== -->
+<h2 id="dependencies">📦 3. Dependencies</h2>
+<ul>
+  <li>streamlit – Web framework</li>
+  <li>pandas – Data processing</li>
+  <li>plotly – Interactive charts</li>
+  <li>reportlab – PDF generation</li>
+</ul>
 
-CSV ingestion (Incident.csv, Task.csv).
-
-Column normalization and auto-detection (e.g., owner, category).
-
-Aggregations (groupby, pivot tables).
-
-Summary calculations (counts, totals).
-
-Visualization Layer
-
-Plotly Express and Plotly Graph Objects used to build:
-
-Pie charts (category distributions).
-
-Bar charts (status summaries, priority summaries, memberwise views).
-
-Report Generation Layer
-
-ReportLab used to generate a PDF summary:
-
-Title, subtitle, month.
-
-Accomplishments and highlights.
-
-Innovations table (if provided).
-
-Overall incident and task status tables.
-
-Caching / State Management
-
-@st.cache_data for data-processing functions to avoid re-computation.
-
-st.session_state to persist processed data, text inputs, and selected month across reruns.
-
-3. Dependencies
-3.1 Python Libraries
-streamlit – web framework for the dashboard.
-
-pandas – data ingestion and transformation.
-
-plotly (plotly.express, plotly.graph_objects) – charts.
-
-reportlab – PDF generation.
-
-Standard library: io for in-memory buffer handling.
-
-Example requirements.txt:
-
-text
+<pre>
 streamlit
 pandas
 plotly
 reportlab
-4. Data Requirements
-4.1 Incident.csv
-Expected columns (flexible):
-
-Owner / Assignee (auto-detected):
-
-One of: UserFirstname, Owner, Assigned To, Assignee, User.
-
-Priority:
-
-Values like: 5 very high, 4 high, 3 normal, 2 low, or other strings.
-
-Queue:
-
-Used for category summary (top 3 queues).
-
-State (optional):
-
-Used to count completed incidents (closed successful).
-
-Internally, the app:
-
-Creates OwnerDetected (normalized owner).
-
-Creates Priority_Display (mapped: Very High, High, Medium, Low).
-
-4.2 Task.csv
-Expected columns (flexible):
-
-Category Column (auto-detected):
-
-One of: Category, Ticket Category, Type, Task Category.
-
-Priority:
-
-Values like High, Medium, Low.
-
-Owner:
-
-Used for memberwise task priority pivot.
-
-Ticket ID:
-
-Used for counting tasks per owner/priority in the pivot.
-
-Internally, the app:
-
-Creates Category_Mapped (mapped into standard categories).
-
-Creates Priority_Display for tasks (High, Normal, Low).
-
-5. Core Functions
-5.1 load_and_analyze_incidents(incident_file)
-Input: file-like object from st.file_uploader (Incident.csv).
-
-Responsibilities:
-
-Read CSV into incident_df.
-
-Auto-detect owner column and create OwnerDetected.
-
-Map Priority to Priority_Display.
-
-Build:
-
-category_summary: top 3 queues with assigned counts.
-
-overall_summary: Completed, Pending, In Progress, SLA Violated, Total.
-
-member_summary: incidents per owner, plus overall total row.
-
-Output (dict):
-
-incident_df, overall_summary, member_summary, category_summary.
-
-5.2 analyze_tasks(task_file)
-Input: file-like object from st.file_uploader (Task.csv).
-
-Responsibilities:
-
-Read CSV into task_df.
-
-Auto-detect category column; map to Category_Mapped.
-
-Group by Category_Mapped to compute Assigned Count.
-
-Attach SLA, SLA Violation (0), Average Completion Time ('-'), Completed Count.
-
-Add a Total row.
-
-Output:
-
-task_df, summary (renamed later to task_summary).
-
-5.3 generate_pdf(month_name, accomplishments, highlights, innovations_df, inc_overall, tasks_overall)
-Input:
-
-month_name (str)
-
-accomplishments (str)
-
-highlights (str)
-
-innovations_df (DataFrame or None)
-
-inc_overall (dict)
-
-tasks_overall (DataFrame: category vs count)
-
-Output:
-
-BytesIO buffer containing generated PDF.
-
-Responsibilities:
-
-Build a Story with:
-
-Title and heading.
-
-Accomplishments & highlights paragraphs.
-
-Innovations table (if present).
-
-Overall incident and tasks tables.
-
-Return buffer for st.download_button.
-
-6. UI Flow
-Sidebar
-
-Accomplishments (text area).
-
-Highlights/Improvements (text area).
-
-Innovations (pipe-delimited text).
-
-Month name (text input).
-
-CSV uploads: Incident.csv, Task.csv.
-
-Generate Report button.
-
-Main Area (after clicking Generate)
-
-Accomplishments table.
-
-Highlights table.
-
-Innovations table.
-
-Incidents:
-
-Summary by queue (table).
-
-Category distribution pie.
-
-Overall status table + bar.
-
-Memberwise summary table + bar.
-
-Tasks:
-
-Category summary table + pie.
-
-Overall status table + bar.
-
-Incidents by priority (table + bar).
-
-Memberwise incident priorities (table + stacked bar).
-
-Tasks by priority (table + bar).
-
-Memberwise task priorities (table + stacked bar).
-
-PDF download button.
-
-7. Deployment Notes
-Host: 10.10.4.42
-
-Port: 8501
-
-Example run command:
-
-bash
+</pre>
+
+<!-- ===== DATA ===== -->
+<h2 id="data">🗂 4. Data Requirements</h2>
+
+<ac:structured-macro ac:name="expand">
+  <ac:parameter ac:name="title">🚨 Incident.csv</ac:parameter>
+  <ac:rich-text-body>
+    <ul>
+      <li>Owner / Assignee (auto-detected)</li>
+      <li>Priority (5–Very High → 2–Low)</li>
+      <li>Queue (category summary)</li>
+      <li>State (optional)</li>
+    </ul>
+  </ac:rich-text-body>
+</ac:structured-macro>
+
+<ac:structured-macro ac:name="expand">
+  <ac:parameter ac:name="title">🎟 Task.csv</ac:parameter>
+  <ac:rich-text-body>
+    <ul>
+      <li>Category (auto-detected)</li>
+      <li>Priority (High, Medium, Low)</li>
+      <li>Owner</li>
+      <li>Ticket ID</li>
+    </ul>
+  </ac:rich-text-body>
+</ac:structured-macro>
+
+<!-- ===== FUNCTIONS ===== -->
+<h2 id="functions">⚙ 5. Core Functions</h2>
+
+<ul>
+  <li><strong>load_and_analyze_incidents()</strong> – Incident summaries</li>
+  <li><strong>analyze_tasks()</strong> – Task categorization</li>
+  <li><strong>generate_pdf()</strong> – PDF report builder</li>
+</ul>
+
+<!-- ===== UI FLOW ===== -->
+<h2 id="ui">🖥 6. UI Flow</h2>
+
+<ac:structured-macro ac:name="expand">
+  <ac:parameter ac:name="title">📌 Sidebar</ac:parameter>
+  <ac:rich-text-body>
+    <ul>
+      <li>Accomplishments</li>
+      <li>Highlights / Improvements</li>
+      <li>Innovations</li>
+      <li>Month selection</li>
+      <li>CSV uploads</li>
+    </ul>
+  </ac:rich-text-body>
+</ac:structured-macro>
+
+<ac:structured-macro ac:name="expand">
+  <ac:parameter ac:name="title">📊 Main Dashboard</ac:parameter>
+  <ac:rich-text-body>
+    <ul>
+      <li>Incident & Task summaries</li>
+      <li>Priority & member-wise charts</li>
+      <li>PDF download button</li>
+    </ul>
+  </ac:rich-text-body>
+</ac:structured-macro>
+
+<!-- ===== DEPLOYMENT ===== -->
+<h2 id="deployment">🚀 7. Deployment Notes</h2>
+
+<div class="box">
+  <p><strong>Host:</strong> 10.10.4.42</p>
+  <p><strong>Port:</strong> 8501</p>
+</div>
+
+<pre>
 streamlit run dashboard.py --server.port 8501 --server.address 0.0.0.0
-Make sure:
+</pre>
 
-System has Python 3.10 and required libs installed.
+<ul>
+  <li>Python 3.10 installed</li>
+  <li>Required libraries available</li>
+  <li>Internal network access enabled</li>
+</ul>
 
-Access is allowed on 10.10.4.42:8501 from internal network.
-
-Incident.csv and Task.csv exports follow expected schemas.
-
+</div>
